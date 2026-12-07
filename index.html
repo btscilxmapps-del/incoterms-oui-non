@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz Incoterms 2020 - BTS Commerce International</title>
+    <title>Incoterms 2020 Oui / Non - BTS Commerce International</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap');
@@ -993,6 +993,14 @@
         let chronoInterval = null;
         let pausedAt = null;
         const RECORD_KEY = 'quizIncoterms2020_record';
+        // Identifiant du jeu : utilisé dans les noms de fichiers et pour refuser les sauvegardes d'autres jeux
+        const GAME_ID = 'incoterms-oui-non';
+        const GAME_FILE_NAME = 'Incoterms_Oui-Non';
+        function fileStamp() {
+            const d = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_${pad(d.getHours())}h${pad(d.getMinutes())}`;
+        }
         const SCHEMA_URLS = {
             maritimes: 'https://btscilxmapps-del.github.io/incoterms-maritimes/',
             multimodaux: 'https://btscilxmapps-del.github.io/incoterms-multimodaux/'
@@ -1353,6 +1361,8 @@
             
             const saveData = {
                 version: '1.0',
+                gameId: GAME_ID,
+                gameName: 'Incoterms 2020 - Oui / Non',
                 saveDate: new Date().toISOString(),
                 currentQuestion: currentQuestion,
                 shuffledQuestions: shuffledQuestions,
@@ -1369,13 +1379,14 @@
             
             const a = document.createElement('a');
             a.href = url;
-            a.download = `Quiz_Incoterms_Sauvegarde_${new Date().toISOString().split('T')[0]}.json`;
+            const saveFileName = `${GAME_FILE_NAME}_Sauvegarde_${fileStamp()}.json`;
+            a.download = saveFileName;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
             
-            alert('✅ Progression sauvegardée avec succès !');
+            alert(`✅ Progression sauvegardée !\n\nFichier : ${saveFileName}\n\nConservez ce fichier (clé USB, ENT, mail...) et utilisez le bouton « 📂 Charger » pour reprendre la partie.`);
         }
 
         function loadProgress(event) {
@@ -1390,6 +1401,10 @@
                     // Vérifier la validité des données
                     if (!saveData.version || !saveData.shuffledQuestions || !saveData.answers) {
                         alert('❌ Fichier de sauvegarde invalide.');
+                        return;
+                    }
+                    if (saveData.gameId && saveData.gameId !== GAME_ID) {
+                        alert(`❌ Ce fichier est une sauvegarde d'un autre jeu${saveData.gameName ? ' (« ' + saveData.gameName + ' »)' : ''}.\n\nChargez un fichier commençant par « ${GAME_FILE_NAME}_Sauvegarde ».`);
                         return;
                     }
 
@@ -1419,6 +1434,7 @@
                 }
             };
             reader.readAsText(file);
+            event.target.value = ''; // permet de recharger le même fichier si besoin
             
             // Réinitialiser l'input pour permettre de charger le même fichier plusieurs fois
             event.target.value = '';
@@ -1626,7 +1642,7 @@
                 pdf.text(`Page ${i} sur ${totalPages}`, pageWidth - margin - 20, pageHeight - 10);
             }
 
-            pdf.save(`Quiz_Incoterms_${lastName}_${firstName}_${new Date().toISOString().split('T')[0]}.pdf`);
+            pdf.save(`${GAME_FILE_NAME}_${lastName}_${firstName}_${new Date().toISOString().split('T')[0]}.pdf`);
         }
 
         // Initialisation au chargement de la page
