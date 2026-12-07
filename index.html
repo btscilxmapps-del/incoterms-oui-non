@@ -74,6 +74,33 @@
             font-size: 1.1em;
         }
 
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .header-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--accent);
+            background: white;
+            color: var(--accent);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .header-btn:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(237, 137, 54, 0.3);
+        }
+
         .progress-container {
             background: var(--card-bg);
             padding: 20px;
@@ -103,6 +130,146 @@
             margin-top: 10px;
             font-weight: 600;
             color: var(--text);
+        }
+
+        .progress-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .chrono {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .chrono-icon { font-size: 1.3em; }
+        .chrono-time {
+            font-family: 'Courier New', monospace;
+            font-size: 1.6em;
+            font-weight: 700;
+            letter-spacing: 2px;
+            min-width: 110px;
+            text-align: center;
+        }
+        .chrono.paused .chrono-time { animation: blink 1s steps(2) infinite; }
+        @keyframes blink { 50% { opacity: 0.3; } }
+        .chrono-btn {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.4);
+            color: white;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .chrono-btn:hover { background: rgba(255,255,255,0.3); }
+        .record-box {
+            font-size: 0.9em;
+            color: var(--text-light);
+            text-align: right;
+            line-height: 1.4;
+        }
+        .record-box strong { color: var(--accent); }
+        .pause-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(26, 32, 44, 0.97);
+            z-index: 900;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .pause-overlay.show { display: flex; }
+        .pause-overlay h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .pause-overlay p { opacity: 0.8; margin-bottom: 25px; }
+        .pause-overlay .pause-time {
+            font-family: 'Courier New', monospace;
+            font-size: 3em;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+        .schema-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin: -5px 0 25px;
+            padding: 12px 15px;
+            background: #ebf8ff;
+            border: 1px dashed #90cdf4;
+            border-radius: 12px;
+        }
+        .schema-bar-label {
+            font-size: 0.9em;
+            color: var(--text-light);
+            font-weight: 500;
+            margin-right: 5px;
+        }
+        .schema-btn {
+            padding: 8px 14px;
+            border: 2px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .schema-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-1px);
+        }
+        .pause-schemas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+        .pause-schemas .schema-btn {
+            background: transparent;
+            color: white;
+            border-color: rgba(255,255,255,0.6);
+        }
+        .pause-schemas .schema-btn:hover { background: white; color: var(--primary); }
+        .pause-info { font-size: 0.9em; opacity: 0.7; margin-top: 15px; }
+        .pause-overlay .nav-btn { flex: 0 0 auto; width: auto; min-width: 240px; }
+
+        .record-banner {
+            margin: 20px auto 0;
+            padding: 15px 20px;
+            border-radius: 12px;
+            max-width: 600px;
+            font-weight: 600;
+        }
+        .record-banner.new { background: #fefcbf; color: #744210; border: 2px solid #ecc94b; }
+        .record-banner.info { background: #edf2f7; color: var(--text); border: 2px solid var(--border); }
+        @media (max-width: 768px) {
+            .progress-top { justify-content: center; }
+            .record-box { text-align: center; }
+            .chrono-time { font-size: 1.3em; min-width: 80px; }
         }
 
         .question-card {
@@ -342,6 +509,15 @@
             .header h1 {
                 font-size: 1.8em;
             }
+
+            .header-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .header-btn {
+                width: 100%;
+            }
             
             .question-card {
                 padding: 25px;
@@ -491,9 +667,26 @@
         <div class="header">
             <h1>Quiz Incoterms 2020</h1>
             <p>BTS Commerce International - Entraînement pratique</p>
+            <div class="header-actions">
+                <button class="header-btn" onclick="saveProgress()" title="Sauvegarder ma progression">
+                    💾 Sauvegarder
+                </button>
+                <button class="header-btn" onclick="document.getElementById('loadFile').click()" title="Reprendre une partie sauvegardée">
+                    📂 Charger
+                </button>
+                <input type="file" id="loadFile" accept=".json" style="display: none;" onchange="loadProgress(event)">
+            </div>
         </div>
 
         <div class="progress-container" id="progressContainer">
+            <div class="progress-top">
+                <div class="chrono" id="chrono">
+                    <span class="chrono-icon">⏱️</span>
+                    <span class="chrono-time" id="chronoTime">00:00</span>
+                    <button class="chrono-btn" id="pauseBtn" onclick="togglePause()" title="Mettre le chronomètre en pause">⏸ Pause</button>
+                </div>
+                <div class="record-box" id="recordBox"></div>
+            </div>
             <div class="progress-bar">
                 <div class="progress-fill" id="progressFill"></div>
             </div>
@@ -506,6 +699,7 @@
             <h2 class="results-title">Quiz terminé !</h2>
             <div class="score-display" id="finalScore"></div>
             <div class="score-breakdown" id="scoreBreakdown"></div>
+            <div id="recordBanner"></div>
             <div class="results-actions">
                 <button class="nav-btn primary" onclick="exportToPDF()">📄 Exporter en PDF</button>
                 <button class="nav-btn secondary" onclick="restartQuiz()">🔄 Recommencer</button>
@@ -533,6 +727,18 @@
                 <button class="nav-btn primary" onclick="generatePDF()">Générer le PDF</button>
             </div>
         </div>
+    </div>
+
+    <div class="pause-overlay" id="pauseOverlay">
+        <h2>⏸ Pause</h2>
+        <p id="pauseMessage">Le chronomètre est arrêté. Les questions sont masquées pendant la pause.</p>
+        <div class="pause-time" id="pauseTime">00:00</div>
+        <div class="pause-schemas">
+            <button class="schema-btn" onclick="openSchema('maritimes')">🚢 Schéma Incoterms maritimes</button>
+            <button class="schema-btn" onclick="openSchema('multimodaux')">🚛 Schéma Incoterms multimodaux</button>
+        </div>
+        <button class="nav-btn primary" onclick="togglePause()">▶ Reprendre le quiz</button>
+        <div class="pause-info">Les schémas s'ouvrent dans un nouvel onglet. Revenez ici puis cliquez sur « Reprendre le quiz ».</div>
     </div>
 
     <script>
@@ -784,6 +990,123 @@
         let shuffledQuestions = [];
         let startTime = null;
         let totalTime = 0;
+        let chronoInterval = null;
+        let pausedAt = null;
+        const RECORD_KEY = 'quizIncoterms2020_record';
+        const SCHEMA_URLS = {
+            maritimes: 'https://btscilxmapps-del.github.io/incoterms-maritimes/',
+            multimodaux: 'https://btscilxmapps-del.github.io/incoterms-multimodaux/'
+        };
+        let pauseTotal = 0;                       // secondes passées en pause
+        let schemaViews = { maritimes: 0, multimodaux: 0 };
+
+        // Consultation d'un schéma : pause du chrono + ouverture dans un nouvel onglet
+        function openSchema(type) {
+            if (!SCHEMA_URLS[type]) return;
+            if (startTime && !pausedAt) togglePause();
+            schemaViews[type] = (schemaViews[type] || 0) + 1;
+            document.getElementById('pauseMessage').textContent =
+                `Chronomètre en pause pendant la consultation du schéma des Incoterms ${type}.`;
+            window.open(SCHEMA_URLS[type], '_blank', 'noopener');
+        }
+
+        // ===== Chronomètre =====
+        function getElapsedSeconds() {
+            if (!startTime) return 0;
+            const ref = pausedAt ? pausedAt : new Date();
+            return Math.max(0, Math.floor((ref - startTime) / 1000));
+        }
+
+        function formatChrono(seconds) {
+            const h = Math.floor(seconds / 3600);
+            const m = Math.floor((seconds % 3600) / 60);
+            const sec = seconds % 60;
+            const pad = n => String(n).padStart(2, '0');
+            return h > 0 ? `${h}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
+        }
+
+        function updateChronoDisplay() {
+            const t = formatChrono(getElapsedSeconds());
+            document.getElementById('chronoTime').textContent = t;
+            document.getElementById('pauseTime').textContent = t;
+        }
+
+        function startChrono() {
+            stopChrono();
+            pausedAt = null;
+            document.getElementById('chrono').classList.remove('paused');
+            document.getElementById('pauseOverlay').classList.remove('show');
+            document.getElementById('pauseBtn').textContent = '⏸ Pause';
+            updateChronoDisplay();
+            chronoInterval = setInterval(updateChronoDisplay, 250);
+            displayRecord();
+        }
+
+        function stopChrono() {
+            if (chronoInterval) clearInterval(chronoInterval);
+            chronoInterval = null;
+        }
+
+        function togglePause() {
+            if (!startTime) return;
+            if (pausedAt) {
+                // Reprise : on décale le départ de la durée de la pause
+                const pauseMs = new Date() - pausedAt;
+                pauseTotal += Math.floor(pauseMs / 1000);
+                startTime = new Date(startTime.getTime() + pauseMs);
+                pausedAt = null;
+                document.getElementById('chrono').classList.remove('paused');
+                document.getElementById('pauseOverlay').classList.remove('show');
+                document.getElementById('pauseBtn').textContent = '⏸ Pause';
+            } else {
+                pausedAt = new Date();
+                document.getElementById('pauseMessage').textContent =
+                    'Le chronomètre est arrêté. Les questions sont masquées pendant la pause.';
+                document.getElementById('chrono').classList.add('paused');
+                document.getElementById('pauseOverlay').classList.add('show');
+                document.getElementById('pauseBtn').textContent = '▶ Reprendre';
+            }
+            updateChronoDisplay();
+        }
+
+        // ===== Record personnel (stocké dans ce navigateur) =====
+        function getRecord() {
+            try {
+                const r = localStorage.getItem(RECORD_KEY);
+                return r ? JSON.parse(r) : null;
+            } catch (e) { return null; }
+        }
+
+        function setRecord(rec) {
+            try { localStorage.setItem(RECORD_KEY, JSON.stringify(rec)); } catch (e) {}
+        }
+
+        function displayRecord() {
+            const rec = getRecord();
+            document.getElementById('recordBox').innerHTML = rec
+                ? `🏆 Votre record : <strong>${rec.score}%</strong> en <strong>${formatChrono(rec.time)}</strong>`
+                : `🏆 Pas encore de record : à vous de jouer !`;
+        }
+
+        function checkRecord(score, time) {
+            const rec = getRecord();
+            const banner = document.getElementById('recordBanner');
+            const better = !rec || score > rec.score || (score === rec.score && time < rec.time);
+            if (better) {
+                setRecord({ score: score, time: time, date: new Date().toISOString() });
+                banner.innerHTML = rec
+                    ? `<div class="record-banner new">🏆 Nouveau record personnel ! ${score}% en ${formatChrono(time)}<br><small>Ancien record : ${rec.score}% en ${formatChrono(rec.time)}</small></div>`
+                    : `<div class="record-banner new">🏆 Premier record enregistré : ${score}% en ${formatChrono(time)}. Recommencez pour faire mieux !</div>`;
+            } else {
+                let msg;
+                if (score === rec.score) {
+                    msg = `Même score que votre record, mais ${formatChrono(time - rec.time)} de plus. Visez ${formatChrono(rec.time)} ou moins !`;
+                } else {
+                    msg = `Votre record reste ${rec.score}% en ${formatChrono(rec.time)}. Encore ${rec.score - score} point(s) pour l'égaler !`;
+                }
+                banner.innerHTML = `<div class="record-banner info">🎯 ${msg}</div>`;
+            }
+        }
 
         // Fonction de mélange (Fisher-Yates shuffle)
         function shuffleArray(array) {
@@ -801,6 +1124,9 @@
             
             // Démarrer le chronomètre
             startTime = new Date();
+            pauseTotal = 0;
+            schemaViews = { maritimes: 0, multimodaux: 0 };
+            startChrono();
             
             answers = shuffledQuestions.map(q => ({
                 questionId: q.id,
@@ -821,6 +1147,11 @@
                 <div class="question-card">
                     <span class="question-number">Question ${currentQuestion + 1} / ${shuffledQuestions.length}</span>
                     <h2 class="question-title">${question.title}</h2>
+                    <div class="schema-bar">
+                        <span class="schema-bar-label">📊 Besoin d'aide ? Le chrono se met en pause :</span>
+                        <button class="schema-btn" onclick="openSchema('maritimes')">🚢 Incoterms maritimes</button>
+                        <button class="schema-btn" onclick="openSchema('multimodaux')">🚛 Incoterms multimodaux</button>
+                    </div>
             `;
 
             question.subQuestions.forEach((subQ, idx) => {
@@ -946,8 +1277,9 @@
             validateCurrentQuestion();
             
             // Calculer le temps total
-            const endTime = new Date();
-            totalTime = Math.floor((endTime - startTime) / 1000); // en secondes
+            if (pausedAt) togglePause();
+            totalTime = getElapsedSeconds(); // en secondes, pauses exclues
+            stopChrono();
             
             document.getElementById('quizContainer').classList.add('hidden');
             document.getElementById('progressContainer').classList.add('hidden');
@@ -993,6 +1325,7 @@
                 </div>
             `;
             
+            checkRecord(percentage, totalTime);
             document.getElementById('resultsCard').classList.add('show');
         }
 
@@ -1012,6 +1345,83 @@
             document.getElementById('quizContainer').classList.remove('hidden');
             document.getElementById('progressContainer').classList.remove('hidden');
             initQuiz();
+        }
+
+        function saveProgress() {
+            // Calculer le temps écoulé jusqu'à maintenant
+            const elapsedTime = getElapsedSeconds();
+            
+            const saveData = {
+                version: '1.0',
+                saveDate: new Date().toISOString(),
+                currentQuestion: currentQuestion,
+                shuffledQuestions: shuffledQuestions,
+                answers: answers,
+                elapsedTime: elapsedTime,
+                pauseTotal: pauseTotal,
+                schemaViews: schemaViews,
+                totalQuestions: shuffledQuestions.length
+            };
+
+            const jsonString = JSON.stringify(saveData, null, 2);
+            const blob = new Blob([jsonString], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Quiz_Incoterms_Sauvegarde_${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            alert('✅ Progression sauvegardée avec succès !');
+        }
+
+        function loadProgress(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const saveData = JSON.parse(e.target.result);
+                    
+                    // Vérifier la validité des données
+                    if (!saveData.version || !saveData.shuffledQuestions || !saveData.answers) {
+                        alert('❌ Fichier de sauvegarde invalide.');
+                        return;
+                    }
+
+                    // Restaurer l'état du quiz
+                    shuffledQuestions = saveData.shuffledQuestions;
+                    answers = saveData.answers;
+                    currentQuestion = saveData.currentQuestion;
+                    
+                    // Restaurer le temps
+                    startTime = new Date(new Date().getTime() - ((saveData.elapsedTime || 0) * 1000));
+                    pauseTotal = saveData.pauseTotal || 0;
+                    schemaViews = saveData.schemaViews || { maritimes: 0, multimodaux: 0 };
+                    startChrono();
+                    
+                    // Masquer les résultats si affichés
+                    document.getElementById('resultsCard').classList.remove('show');
+                    document.getElementById('quizContainer').classList.remove('hidden');
+                    document.getElementById('progressContainer').classList.remove('hidden');
+                    
+                    // Afficher la question actuelle
+                    displayQuestion();
+                    
+                    alert(`✅ Progression chargée !\nQuestion ${currentQuestion + 1} sur ${shuffledQuestions.length}`);
+                    
+                } catch (error) {
+                    alert('❌ Erreur lors du chargement du fichier : ' + error.message);
+                }
+            };
+            reader.readAsText(file);
+            
+            // Réinitialiser l'input pour permettre de charger le même fichier plusieurs fois
+            event.target.value = '';
         }
 
         function exportToPDF() {
@@ -1082,7 +1492,9 @@
             yPosition += 6;
             
             // Temps écoulé
-            pdf.text(`Temps ecoule: ${formatTime(totalTime)}`, margin, yPosition);
+            pdf.text(`Temps ecoule (hors pauses): ${formatTime(totalTime)}`, margin, yPosition);
+            yPosition += 6;
+            pdf.text(`Temps de pause: ${formatTime(pauseTotal)}  -  Schemas consultes: maritimes ${schemaViews.maritimes || 0} fois, multimodaux ${schemaViews.multimodaux || 0} fois`, margin, yPosition);
             yPosition += 15;
 
             // Score global
